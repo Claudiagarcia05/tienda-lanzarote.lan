@@ -1,23 +1,25 @@
 <?php
 
-    namespace App\Providers;
+namespace App\Providers;
 
-    use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
-    use Illuminate\Support\Facades\Gate;
-    use App\Models\Articulo;
-    use App\Policies\ArticuloPolicy;
+use App\Models\Articulo;
+use App\Policies\ArticuloPolicy;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
-    class AuthServiceProvider extends ServiceProvider {
-        protected $policies = [
-            Articulo::class => ArticuloPolicy::class,
-        ];
-
-        public function boot(): void {
-            $this->registerPolicies();
-
-            Gate::define('is-admin', function ($user) {
-                
-                return $user->isAdmin();
-            });
-        }
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
     }
+
+    public function boot(): void
+    {
+        Gate::policy(Articulo::class, ArticuloPolicy::class);
+
+        Gate::define('is-admin', function ($user) {
+            return $user->isAdmin();
+        });
+    }
+}

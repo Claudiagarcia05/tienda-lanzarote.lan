@@ -6,7 +6,7 @@
     use App\Models\User;
 
     class ArticuloPolicy {
-        public function viewFechaCompra(User $user, Articulo $articulo = null) {
+        public function viewFechaCompra(User $user, $articulo = null) {
 
             return $user->role === 'admin';
         }

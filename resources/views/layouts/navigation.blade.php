@@ -15,6 +15,12 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    @auth
+                        <x-nav-link :href="route('articulos.index')" :active="request()->routeIs('articulos.*')">
+                            Articulos
+                        </x-nav-link>
+                    @endauth
                 </div>
             </div>
 
@@ -84,6 +90,12 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            @auth
+                <x-responsive-nav-link :href="route('articulos.index')" :active="request()->routeIs('articulos.*')">
+                    Articulos
+                </x-responsive-nav-link>
+            @endauth
         </div>
 
         <!-- Responsive Settings Options -->
