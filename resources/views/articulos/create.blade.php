@@ -1,37 +1,62 @@
 @extends('layouts.app')
 
 @section('content')
-<h1 class="mb-4">Crear Nuevo Artículo</h1>
+<div class="container pt-4">
+    <h1 class="mb-4">Formulario de artículo</h1>
 
-<form action="{{ route('articulos.store') }}" method="POST">
-    @csrf
-    
-    <div class="mb-3">
-        <label for="titulo" class="form-label">Título *</label>
-        <input type="text" class="form-control" id="titulo" name="titulo" required maxlength="100">
-    </div>
-    
-    <div class="mb-3">
-        <label for="descripcion" class="form-label">Descripción *</label>
-        <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required></textarea>
-    </div>
-    
-    <div class="mb-3">
-        <label for="precio" class="form-label">Precio (€) *</label>
-        <input type="number" step="0.01" class="form-control" id="precio" name="precio" required min="0">
-    </div>
-    
-    <div class="mb-3">
-        <label for="lugar_compra" class="form-label">Lugar de Compra *</label>
-        <select class="form-select" id="lugar_compra" name="lugar_compra" required>
-            <option value="">Selecciona un lugar</option>
-            @foreach($centroTuristicosLanzarote as $codigo => $lugar)
-                <option value="{{ $codigo }}">{{ $lugar }}</option>
-            @endforeach
-        </select>
-    </div>
-    
-    <button type="submit" class="btn btn-primary">Guardar Artículo</button>
-    <a href="{{ route('articulos.index') }}" class="btn btn-secondary">Cancelar</a>
-</form>
+    <ul>
+        @foreach ($errors->all() as $error)
+            <li class="text-danger">{{ $error }}</li>
+        @endforeach
+    </ul>
+
+    <form action="{{ route('articulos.store') }}" method="POST">
+        @csrf
+
+        <div class="mb-3">
+            <label for="idtitulo" class="@error('titulo') text-danger @enderror form-label">Título</label>
+            <input value="{{ old('titulo') }}" type="text" name="titulo" class="@error('titulo') is-invalid @enderror form-control" id="idtitulo" maxlength="100">
+            @error('titulo')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+            <div class="form-text">El título del artículo.</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="iddescripcion" class="@error('descripcion') text-danger @enderror form-label">Descripción</label>
+            <textarea class="@error('descripcion') is-invalid @enderror form-control" name="descripcion" id="iddescripcion" rows="3">{{ old('descripcion') }}</textarea>
+            @error('descripcion')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+            <div class="form-text">La descripción detallada del artículo.</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="idprecio" class="@error('precio') text-danger @enderror form-label">Precio</label>
+            <input value="{{ old('precio') }}" type="number" step="0.01" min="0" name="precio" class="@error('precio') is-invalid @enderror form-control" id="idprecio">
+            @error('precio')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+            <div class="form-text">El precio del artículo.</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="idlugar" class="@error('lugar_compra') text-danger @enderror form-label">Lugar de compra</label>
+            <select class="@error('lugar_compra') is-invalid @enderror form-select" id="idlugar" name="lugar_compra">
+                <option value=""></option>
+                @foreach ($centroTuristicosLanzarote as $codigo => $lugar)
+                    <option value="{{ $codigo }}" {{ old('lugar_compra') == $codigo ? 'selected' : '' }}>{{ $lugar }}</option>
+                @endforeach
+            </select>
+            @error('lugar_compra')
+                <span class="text-danger">{{ $message }}</span>
+            @enderror
+            <div class="form-text">El lugar donde se compró el artículo.</div>
+        </div>
+
+        <button type="submit" class="btn btn-outline-primary">Enviar</button>
+    </form>
+
+    <a class="btn btn-outline-info mt-3" href="{{ route('articulos.index') }}">Volver</a>
+</div>
 @endsection
